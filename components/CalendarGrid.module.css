@@ -1,0 +1,145 @@
+.calendarContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: Arial, sans-serif;
+  padding: 1.5rem 1rem;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1rem 2rem;
+  align-items: end;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dayHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.weekday {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.date {
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.slotsGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem 2rem;
+  margin-bottom: 2rem;
+  align-items: start;
+}
+
+.dayColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 140px;
+}
+
+.slotButton {
+  border: 1px solid #111827;
+  border-radius: 0.5rem;
+  padding: 0.75rem 2.25rem;
+  font-weight: 700;
+  font-size: 1rem;
+  background-color: white;
+  color: black;
+  cursor: pointer;
+  min-width: 144px;
+  text-align: center;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.slotButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.selected {
+  background-color: #000000;
+  color: #ffffff;
+}
+.disabled {
+  background-color: #e5e7eb;
+  color: #9ca3af;
+  cursor: not-allowed;
+  border-color: #e5e7eb;
+}
+
+/* No slots */
+.noSlots {
+  background-color: #e5e7eb;
+  color: #6b7280;
+  font-weight: 700;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  user-select: none;
+  min-width: 130px;
+}
+
+/* Bottom section */
+.bookSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+}
+
+/* Selected slot text */
+.selectedSlot {
+  background-color: #f3f4f6;
+  color: #374151;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* Book Now button */
+.bookBtn {
+  background-color: #2563eb; /* blue-600 */
+  color: white;
+  font-weight: 700;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+  min-width: 140px;
+}
+
+.bookBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bookBtn:not(:disabled):hover {
+  background-color: #1e40af;
+}
+
+@media (max-width: 900px) {
+  .headerRow,
+  .slotsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1rem;
+  }
+  .slotButton,
+  .noSlots {
+    min-width: 140px;
+  }
+}
